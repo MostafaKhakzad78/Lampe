@@ -1,58 +1,147 @@
-
 public class Lampe
 {
-    private String Farbe = "UNKN";
-    private int Watt = 0;
-    private boolean Dimmbar = false;
-    
-    public String getFarbe() {
-        return Farbe;
-    }
-    
-    public int getWatt() {
-        return Watt;
-    }
-    public boolean getDimmbar() {
-        return Dimmbar;
-    }
-    
-    public void setFarbe(String neuFarbe ) {
-        this.Farbe = neuFarbe;
-    }
-    
-    public void setWatt(int neuWatt) {
-        this.Watt = neuWatt;
-    }
-    public void setDimmbar(boolean neuDimmbar) {
-        this.Dimmbar = neuDimmbar;
-    }
-    
-    
-    public Lampe(String farbe, int watt, boolean dimmbar){
-        setFarbe(farbe);
-        setWatt(watt);
-        setDimmbar(dimmbar);
-    }
-    
-        public void printLampe()
-    
+    private String  farbe;
+    private int     watt;
+    private boolean dimmbar;
+
+    public Lampe(String neuFarbe, int neuWatt, boolean neuDimmbar)
     {
-        if(Dimmbar == true)
-        {
-            System.out.println(Farbe + " Lampe " + ":" + Watt + " watt " + " - " + Dimmbar );
-            
-        }else {
-            System.out.println(Farbe + " Lampe " + ":" + Watt + " watt ");
-        }
-        
+        setFarbe(neuFarbe);
+        setDimmbar(neuDimmbar);
+        setWatt(neuWatt);
     }
-    
-    
-    
-    
-    
-    
-    
-    
-    
+
+    public Lampe(String neuFarbe, int neuWatt)
+    {
+        setFarbe(neuFarbe);
+        setDimmbar(false);
+        setWatt(neuWatt);
+    }
+
+    public Lampe(String neuFarbe)
+    {
+        setFarbe(neuFarbe);
+        setDimmbar(false);
+        setWatt(5);
+    }
+
+    public Lampe()
+    {
+        setFarbe("UNKN");
+        setDimmbar(false);
+        setWatt(5);
+    }
+
+    public void setFarbe(String farbe)
+    {
+        this.farbe = farbe;
+    }
+
+    public void setWatt(int watt)
+    {
+        if (dimmbar == true)
+        {
+            if ((watt >= 1) && (watt <= 100))
+            {
+                this.watt = watt;
+            }
+            else
+            {
+                if (watt < 1)
+                {
+                    System.out.println("Fehler: min 1 Watt!");
+                    this.watt = 1;
+                }
+                else
+                {
+                    System.out.println("Fehler: max 100 Watt!");
+                    this.watt = 100;
+                }
+            }
+        }
+        else
+        {
+            if ((watt >= 5) && (watt <= 500))
+            {
+                this.watt = watt;
+            }
+            else
+            {
+                if (watt < 5)
+                {
+                    System.out.println("Fehler: min 5 Watt!");
+                    this.watt = 5;
+                }
+                else
+                {
+                    System.out.println("Fehler: max 500 Watt!");
+                    this.watt = 500;
+                }
+            }
+        }
+    }
+
+    public void setDimmbar(boolean dimmbar)
+    {
+        this.dimmbar = dimmbar;
+    }
+
+    public String getFarbe()
+    {
+        return farbe;
+    }
+
+    public int getWatt()
+    {
+        return watt;
+    }
+
+    public boolean getDimmbar()
+    {
+        return dimmbar;
+    }
+
+    public String getOrt()
+    {
+        int pos;
+
+        if (farbe.contains(" ") == true)
+        {
+            pos = farbe.indexOf(' ');
+            return farbe.substring(0, pos);
+        }
+        else
+        {
+            System.out.println("Fehler: kein Ort!");
+            return null;
+        }
+    }
+
+    public String getLampenFarbe()
+    {
+        int pos;
+
+        pos = farbe.indexOf(' ')+1;
+        return farbe.substring(pos);
+    }
+
+    public void printLampe()
+    {
+        if (dimmbar == true)
+        {
+            System.out.println(farbe + " Lampe: " + watt + " Watt - dimmbar");
+        }
+        else
+        {
+            System.out.println(farbe + " Lampe: " + watt + " Watt - nicht dimmbar");
+        }
+    }
 }
+  
+    
+    
+    
+    
+    
+    
+    
